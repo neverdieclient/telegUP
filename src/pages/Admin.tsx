@@ -1,7 +1,8 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { Link } from "react-router-dom";
 import { useGame, formatPhoneNumber, PHONE_FORMATS } from "../store/useGame";
 import { BADGES, DISCLAIMER, RARITY_META } from "../data/gifts";
+import { addIconBadge, getIconBadges, isBuiltinIconBadge, removeIconBadge, subscribeIconBadges } from "../data/iconBadges";
 import { useAllGifts, useGiftIndex } from "../lib/useCatalog";
 import { CustomGiftEditor } from "./admin/CustomGiftEditor";
 import { BoostPanel } from "./admin/BoostPanel";
@@ -662,6 +663,10 @@ export default function Admin() {
   const [lookGlow, setLookGlow] = useState<string | null>(null);
   const [lookBanner, setLookBanner] = useState<string | null>(null);
   const setCosmetics = useGame((s) => s.setCosmetics);
+  const iconBadges = useSyncExternalStore(subscribeIconBadges, getIconBadges, getIconBadges);
+  const [newBadgeName, setNewBadgeName] = useState("");
+  const [newBadgeIcon, setNewBadgeIcon] = useState("");
+  const [newBadgeColor, setNewBadgeColor] = useState("#ff6a2b");
 
   // keep the cosmetics form in step with the selected account
   useEffect(() => {
@@ -1193,6 +1198,62 @@ export default function Admin() {
                   </button>
                 );
               })}
+            </div>
+
+            <p className="mb-1.5 mt-4 text-[10px] font-bold uppercase tracking-[0.14em] text-white/30">
+              иконки-бейджи (GTA 6 / Twitch style)
+            </p>
+            <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-3">
+              {iconBadges.map((b) => {
+                const on = selfBadges.includes(b.id);
+                const custom = !isBuiltinIconBadge(b.id);
+                return (
+                  <div key={b.id} className={`flex items-center gap-1 rounded-xl border px-2 py-1.5 ${on ? "bg-white/[0.06]" : "border-white/8 hover:bg-white/[0.04]"}`} style={on ? { borderColor: `${b.color}66` } : undefined}>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        if (isSelf) {
+                          if (onlineEnabled && user) {
+                            void run(`badge:${b.id}`, `Бейдж «${b.name}»`, () =>
+                              on ? adminTakeBadge(user.id, b.id) : adminGiveBadge(user.id, b.id),
+                            );
+                          }
+                          if (on) adminRevokeBadge(b.id);
+                          else adminGrantBadge(b.id);
+                          return;
+                        }
+                        giveBadgeToTarget(b.id, b.name, !on);
+                      }}
+                      className="flex min-w-0 flex-1 items-center gap-2 text-left"
+                    >
+                      <img src={b.icon} alt="" className="size-6 rounded-md object-contain" loading="lazy" />
+                      <span className="truncate text-[10.5px] font-bold" style={{ color: b.color }}>{b.name}</span>
+                      <span className="ml-auto text-[9px] text-white/30">{on ? "✓" : ""}</span>
+                    </button>
+                    {custom && (
+                      <button type="button" onClick={() => removeIconBadge(b.id)} className="shrink-0 rounded-md px-1 text-[10px] text-white/35 hover:text-mythic">×</button>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+
+            <div className="mt-3 rounded-xl border border-white/8 bg-black/20 p-2.5">
+              <p className="mb-2 text-[10px] font-bold uppercase tracking-[0.14em] text-white/30">Добавить свой икон-бейдж</p>
+              <div className="grid gap-1.5 sm:grid-cols-3">
+                <input value={newBadgeName} onChange={(e) => setNewBadgeName(e.target.value)} placeholder="Название" className="rounded-lg border border-white/10 bg-black/40 px-2.5 py-2 text-[11px] text-white/85 outline-none placeholder:text-white/20" />
+                <input value={newBadgeIcon} onChange={(e) => setNewBadgeIcon(e.target.value)} placeholder="URL иконки / /badges/..." className="rounded-lg border border-white/10 bg-black/40 px-2.5 py-2 text-[11px] text-white/85 outline-none placeholder:text-white/20" />
+                <div className="flex gap-1.5">
+                  <input value={newBadgeColor} onChange={(e) => setNewBadgeColor(e.target.value)} placeholder="#ff6a2b" className="min-w-0 flex-1 rounded-lg border border-white/10 bg-black/40 px-2.5 py-2 text-[11px] text-white/85 outline-none placeholder:text-white/20" />
+                  <Button size="sm" onClick={() => {
+                    const id = `icon-custom-${Date.now().toString(36)}`;
+                    const res = addIconBadge({ id, name: newBadgeName, icon: newBadgeIcon, color: newBadgeColor });
+                    if (res.error) { toast({ kind: "error", title: "Бейдж", message: res.error }); return; }
+                    setNewBadgeName(""); setNewBadgeIcon(""); setNewBadgeColor("#ff6a2b");
+                    toast({ kind: "success", title: "Бейдж добавлен", message: "Иконка-бейдж создан" });
+                  }}>Добавить</Button>
+                </div>
+              </div>
             </div>
           </Panel>
 

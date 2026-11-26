@@ -6,7 +6,6 @@ import {
   GIFT_BY_ID,
   GIFTS,
   RARITY_ORDER,
-  type BadgeId,
   type Gift,
   type PurchasedShopItem,
 } from "../data/gifts";
@@ -293,8 +292,8 @@ export type Profile = {
   tier: "Free" | "Premium";
   /** legacy single badge kept for compatibility */
   badge: string | null;
-  /** profile checkmarks: тестер, овнер, dev… */
-  badges: BadgeId[];
+  /** profile checkmarks and icon badges */
+  badges: string[];
   /** visual verification marks drawn by <CheckMark> */
   marks: string[];
   anonymousNumber: boolean;
@@ -627,7 +626,7 @@ type State = {
    */
   adoptServerProfile: (server: {
     marks: string[];
-    badges: BadgeId[];
+    badges: string[];
     tier: "Free" | "Premium";
     stars: number;
     nickname: string;
@@ -696,8 +695,8 @@ type State = {
   /** Выдать TON игроку (или себе) — вторая валюта тоже должна быть выдаваемой. */
   adminGrantTon: (n: number) => void;
   adminGrantAllGifts: () => void;
-  adminGrantBadge: (badge: BadgeId) => void;
-  adminRevokeBadge: (badge: BadgeId) => void;
+  adminGrantBadge: (badge: string) => void;
+  adminRevokeBadge: (badge: string) => void;
   adminGrantPremium: (value: boolean) => void;
   adminClearInventory: () => void;
   adminReset: () => void;
@@ -760,7 +759,7 @@ export const initialState = {
     customNickname: false,
     tier: "Free" as const,
     badge: null,
-    badges: [] as BadgeId[],
+    badges: [] as string[],
     marks: [] as string[],
     anonymousNumber: false,
     phoneNumber: null,
@@ -1865,7 +1864,7 @@ export const useGame = create<State>()(
               ...s.profile,
               tier: save.tier ?? s.profile.tier,
               marks,
-              badges: (save.badges ?? s.profile.badges) as BadgeId[],
+              badges: (save.badges ?? s.profile.badges) as string[],
               nickname:
                 s.profile.customNickname || !save.nickname ? s.profile.nickname : save.nickname,
               phoneNumber: save.phone_number ?? s.profile.phoneNumber,

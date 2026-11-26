@@ -1,6 +1,7 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { BADGE_BY_ID, type BadgeId } from "../data/gifts";
+import { type BadgeId } from "../data/gifts";
+import { GlowBadge } from "../components/profile/Cosmetics";
 import { useGame } from "../store/useGame";
 import { CheckMark } from "../components/ui/CheckMark";
 import {
@@ -122,19 +123,9 @@ function AuthorCard({ id, onClose }: { id: string; onClose: () => void }) {
 
           {badges.length > 0 && (
             <div className="mt-2 flex flex-wrap gap-1">
-              {badges.map((b) => {
-                const meta = BADGE_BY_ID[b];
-                if (!meta) return null;
-                return (
-                  <span
-                    key={b}
-                    className="rounded-full px-2 py-0.5 text-[10px] font-bold"
-                    style={{ background: `${meta.color}22`, color: meta.color }}
-                  >
-                    {meta.label}
-                  </span>
-                );
-              })}
+              {badges.map((b) => (
+                <GlowBadge key={b} badgeId={b} glow={self ? useGame.getState().profile.badgeGlow : p?.badge_glow} />
+              ))}
             </div>
           )}
 

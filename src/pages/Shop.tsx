@@ -77,7 +77,7 @@ export default function Shop() {
           </div>
           <div className="flex flex-wrap gap-1.5">
             {profile.badges.map((b) => {
-              const badge = BADGE_BY_ID[b];
+              const badge = (BADGE_BY_ID as Record<string, { label: string; color: string }>)[b];
               if (!badge) return null;
               return (
                 <span

@@ -3,6 +3,7 @@ import { useGame } from "../../store/useGame";
 import { useGiftIndex } from "../../lib/useCatalog";
 import { GiftArt } from "../gifts/GiftArt";
 import { BADGE_BY_ID, type BadgeId } from "../../data/gifts";
+import { getIconBadgeById } from "../../data/iconBadges";
 import { badgeGlow, nameGradient, profileBanner } from "../../data/cosmetics";
 
 /**
@@ -110,7 +111,7 @@ export function GradientNick({
   );
 }
 
-/** Badge pill that pulses with a coloured halo when a glow preset is set. */
+/** Badge pill/icon that pulses with a coloured halo when a glow preset is set. */
 export function GlowBadge({
   badgeId,
   glow,
@@ -120,11 +121,48 @@ export function GlowBadge({
   glow: string | null | undefined;
   size?: "sm" | "md";
 }) {
+  const iconBadge = getIconBadgeById(badgeId);
   const badge = BADGE_BY_ID[badgeId as BadgeId];
   const preset = badgeGlow(glow);
-  if (!badge) return null;
+  if (!badge && !iconBadge) return null;
 
   const hue = preset?.id === "rainbow";
+  const color = iconBadge?.color ?? badge?.color ?? "#fff";
+  const glowStyle = preset
+    ? {
+        boxShadow: `0 0 0 1px ${color}33`,
+        ["--glow" as string]: `${preset.color}66`,
+        animation: hue
+          ? "badgeGlowPulse 2.6s ease-in-out infinite, badgeGlowHue 6s linear infinite"
+          : "badgeGlowPulse 2.6s ease-in-out infinite",
+      }
+    : {};
+
+  if (iconBadge) {
+    const px = size === "md" ? 28 : 22;
+    return (
+      <span
+        data-cosmetic-motion={preset ? "" : undefined}
+        className="inline-flex shrink-0 items-center justify-center rounded-md border"
+        title={iconBadge.name}
+        style={{
+          width: px,
+          height: px,
+          borderColor: `${color}55`,
+          background: `${color}18`,
+          ...glowStyle,
+        }}
+      >
+        <img
+          src={iconBadge.icon}
+          alt={iconBadge.name}
+          className="h-[78%] w-[78%] object-contain"
+          loading="lazy"
+          decoding="async"
+        />
+      </span>
+    );
+  }
 
   return (
     <span
@@ -133,22 +171,13 @@ export function GlowBadge({
         size === "md" ? "px-2.5 py-1 text-[10.5px]" : "px-2 py-0.5 text-[9.5px]"
       }`}
       style={{
-        color: badge.color,
-        borderColor: `${badge.color}55`,
-        background: `${badge.color}18`,
-        ...(preset
-          ? {
-              // the ring uses the badge's own colour, the outer halo the preset
-              boxShadow: `0 0 0 1px ${badge.color}33`,
-              ["--glow" as string]: `${preset.color}66`,
-              animation: hue
-                ? "badgeGlowPulse 2.6s ease-in-out infinite, badgeGlowHue 6s linear infinite"
-                : "badgeGlowPulse 2.6s ease-in-out infinite",
-            }
-          : {}),
+        color,
+        borderColor: `${color}55`,
+        background: `${color}18`,
+        ...glowStyle,
       }}
     >
-      {badge.label}
+      {badge!.label}
     </span>
   );
 }
