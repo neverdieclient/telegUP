@@ -578,6 +578,109 @@ function MinimalDemo() {
   );
 }
 
+/* ----------------------------------------------------------- redesign */
+
+const REDESIGN_BEATS: Beat = [1800, 1400, 2200, 1800];
+
+function RedesignDemo() {
+  const step = useBeat(REDESIGN_BEATS);
+  const after = step >= 2;
+  const bought = step === 3;
+
+  return (
+    <Screen badge={after ? "стало · vice city" : "было · до апдейта"} tone={after ? "#ff6a2b" : "#9aa0aa"}>
+      <TopBar
+        right={
+          <>
+            <StarIcon className="size-2.5" />
+            <span>{bought ? "1 026" : "3 052"}</span>
+          </>
+        }
+      />
+
+      <div className="relative flex-1 px-3 pb-3 pt-1">
+        <motion.div
+          className="absolute inset-0"
+          animate={{ opacity: after ? 1 : 0 }}
+          transition={{ duration: 0.5 }}
+          style={{
+            background:
+              "linear-gradient(180deg, rgba(53,16,90,0.55) 0%, rgba(177,37,122,0.35) 45%, rgba(240,106,56,0.35) 100%)",
+          }}
+        />
+
+        <div className="relative flex h-full gap-2">
+          <div className="flex w-[58px] shrink-0 flex-col gap-1.5 pt-1">
+            {["Кейсы", "Маркет", "Профиль"].map((label, i) => {
+              const active = i === 1;
+              return (
+                <motion.div
+                  key={label}
+                  animate={{
+                    backgroundColor: after
+                      ? active
+                        ? "rgba(255,106,43,0.95)"
+                        : "rgba(255,255,255,0.08)"
+                      : active
+                        ? "rgba(255,255,255,0.12)"
+                        : "rgba(255,255,255,0.04)",
+                    borderColor: after ? "rgba(255,255,255,0.12)" : "rgba(255,255,255,0.08)",
+                  }}
+                  className="rounded-lg border px-1.5 py-1.5 text-center text-[8px] font-black uppercase tracking-wide text-white"
+                >
+                  {label}
+                </motion.div>
+              );
+            })}
+          </div>
+
+          <div className="flex min-w-0 flex-1 flex-col justify-center gap-2">
+            <motion.div
+              animate={{
+                backgroundColor: after ? "rgba(34,16,51,0.88)" : "rgba(255,255,255,0.04)",
+                borderColor: after ? "rgba(255,106,43,0.35)" : "rgba(255,255,255,0.08)",
+              }}
+              className="rounded-2xl border p-3"
+            >
+              <div className="flex items-center justify-between gap-2">
+                <div>
+                  <p className="text-[11px] font-black tracking-tight text-white">Vice City</p>
+                  <p className="text-[9px] text-white/55">{after ? "GTA VI вайб" : "подарок"}</p>
+                </div>
+                <div className="grid size-10 place-items-center rounded-xl bg-white/10 text-[18px]">🌴</div>
+              </div>
+              <div className="mt-2 flex items-center justify-between">
+                <span className="inline-flex items-center gap-1 text-[10px] font-black text-white/85">
+                  <StarIcon className="size-2.5" /> 2 026
+                </span>
+                <motion.span
+                  animate={{
+                    backgroundColor: after ? "#ff6a2b" : "rgba(255,255,255,0.12)",
+                    color: after ? "#1a0630" : "rgba(255,255,255,0.75)",
+                    scale: bought ? 0.96 : 1,
+                  }}
+                  transition={SPRING_SNAPPY}
+                  className="rounded-full px-3 py-1 text-[9px] font-black uppercase tracking-wide"
+                >
+                  {bought ? "Куплено" : "Купить"}
+                </motion.span>
+              </div>
+            </motion.div>
+
+            <motion.div
+              initial={false}
+              animate={{ opacity: 1, y: 0 }}
+              className="rounded-xl border border-white/10 bg-black/20 px-2.5 py-2 text-center text-[9px] font-bold text-white/60"
+            >
+              {after ? "Чистый фон · один шрифт · плавно" : "До: прозрачные вкладки и базовый шрифт"}
+            </motion.div>
+          </div>
+        </div>
+      </div>
+    </Screen>
+  );
+}
+
 /* ---------------------------------------------------------------- export */
 
 export const DEMOS = {
@@ -586,6 +689,7 @@ export const DEMOS = {
   ton: TonDemo,
   pins: PinDemo,
   minimal: MinimalDemo,
+  redesign: RedesignDemo,
 } as const;
 
 export type DemoId = keyof typeof DEMOS;

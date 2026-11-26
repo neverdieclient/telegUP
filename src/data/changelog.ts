@@ -13,7 +13,7 @@ export type ChangelogTag = "new" | "fix" | "balance" | "design";
  * с ключами `DEMOS` в `src/components/updates/demos.tsx` — сама сценка живёт
  * в компонентах, а в данных остаётся только её имя.
  */
-export type ChangelogDemo = "upgrade" | "premium" | "ton" | "pins" | "minimal";
+export type ChangelogDemo = "upgrade" | "premium" | "ton" | "pins" | "minimal" | "redesign";
 
 export type ChangelogEntry = {
   text: string;
@@ -46,11 +46,11 @@ export const CHANGELOG: ChangelogRelease[] = [
     summary:
       "Крупный визуальный апдейт в стиле GTA VI: чистый закатный фон, единый шрифт, непрозрачные вкладки, новый подарок Vice City и оптимизация.",
     entries: [
-      { text: "Новый закатный фон в стиле GTA VI и чистый интерфейс без лишнего визуального шума", tag: "design" },
-      { text: "Единый шрифт Manrope/Oswald по всему сайту, включая кнопки «Купить»", tag: "design" },
-      { text: "Вкладки и навигация стали непрозрачными и читаемыми", tag: "fix" },
+      { text: "Новый закатный фон в стиле GTA VI и чистый интерфейс без лишнего визуального шума", tag: "design", demo: "redesign" },
+      { text: "Единый крутой шрифт по всему сайту, включая кнопки «Купить»", tag: "design", demo: "redesign" },
+      { text: "Вкладки и навигация стали непрозрачными и читаемыми", tag: "fix", demo: "redesign" },
       { text: "Исправлено обрезание названия telegUP в шапке и на главном экране", tag: "fix" },
-      { text: "Новый коллекционный подарок Vice City с вайбом Leonida", tag: "new" },
+      { text: "Новый коллекционный подарок Vice City с вайбом Leonida", tag: "new", demo: "redesign" },
       { text: "Оптимизация: локальные шрифты, lazy-loading изображений и более лёгкий рендер подарков", tag: "fix" },
     ],
   },
