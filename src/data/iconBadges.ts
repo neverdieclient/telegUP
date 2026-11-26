@@ -48,10 +48,11 @@ function loadCustom(): IconBadge[] {
 }
 
 let custom: IconBadge[] = loadCustom();
+let snapshot: IconBadge[] = [];
 const listeners = new Set<() => void>();
 const emit = () => listeners.forEach((fn) => fn());
 
-export function getIconBadges(): IconBadge[] {
+function rebuild() {
   const ids = new Set<string>();
   const all: IconBadge[] = [];
   for (const b of [...BUILTIN_ICON_BADGES, ...custom]) {
@@ -59,7 +60,12 @@ export function getIconBadges(): IconBadge[] {
     ids.add(b.id);
     all.push(b);
   }
-  return all;
+  snapshot = all;
+}
+rebuild();
+
+export function getIconBadges(): IconBadge[] {
+  return snapshot;
 }
 
 export function isBuiltinIconBadge(id: string): boolean {
@@ -86,6 +92,7 @@ export function addIconBadge(badge: IconBadge): { error?: string } {
   }
   custom = [...custom, { id, name, icon, color }];
   localStorage.setItem(STORAGE_KEY, JSON.stringify(custom));
+  rebuild();
   emit();
   return {};
 }
@@ -93,5 +100,6 @@ export function addIconBadge(badge: IconBadge): { error?: string } {
 export function removeIconBadge(id: string): void {
   custom = custom.filter((b) => b.id !== id);
   localStorage.setItem(STORAGE_KEY, JSON.stringify(custom));
+  rebuild();
   emit();
 }
