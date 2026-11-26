@@ -14,16 +14,16 @@ export type IconBadge = {
 };
 
 export const BUILTIN_ICON_BADGES: IconBadge[] = [
-  { id: "icon-vice-star", name: "Vice Star", icon: "/badges/vice-star.svg", color: "#ffb067" },
-  { id: "icon-palm-vice", name: "Palm Vice", icon: "/badges/palm-vice.svg", color: "#7CFF6B" },
-  { id: "icon-flamingo", name: "Flamingo", icon: "/badges/flamingo.svg", color: "#ff5fa2" },
-  { id: "icon-neon-car", name: "Neon Car", icon: "/badges/neon-car.svg", color: "#2ee6d6" },
-  { id: "icon-sunset-city", name: "Sunset City", icon: "/badges/sunset-city.svg", color: "#ff8c4a" },
-  { id: "icon-skull-vice", name: "Skull Vice", icon: "/badges/skull-vice.svg", color: "#c4b5fd" },
-  { id: "icon-diamond-drip", name: "Diamond Drip", icon: "/badges/diamond-drip.svg", color: "#7dd3fc" },
-  { id: "icon-cocktail", name: "Vice Cocktail", icon: "/badges/cocktail.svg", color: "#ff8c4a" },
-  { id: "icon-helicopter", name: "Chopper", icon: "/badges/helicopter.svg", color: "#a78bfa" },
-  { id: "icon-mask-vice", name: "Vice Mask", icon: "/badges/mask-vice.svg", color: "#ff2e93" },
+  { id: "icon-vice-star", name: "Vice Star", icon: "/badges/vice-star.png", color: "#ffb067" },
+  { id: "icon-palm-vice", name: "Palm Vice", icon: "/badges/palm-vice.png", color: "#7CFF6B" },
+  { id: "icon-flamingo", name: "Flamingo", icon: "/badges/flamingo.png", color: "#ff5fa2" },
+  { id: "icon-neon-car", name: "Neon Car", icon: "/badges/neon-car.png", color: "#2ee6d6" },
+  { id: "icon-sunset-city", name: "Sunset City", icon: "/badges/sunset-city.png", color: "#ff8c4a" },
+  { id: "icon-skull-vice", name: "Skull Vice", icon: "/badges/skull-vice.png", color: "#c4b5fd" },
+  { id: "icon-diamond-drip", name: "Diamond Drip", icon: "/badges/diamond-drip.png", color: "#7dd3fc" },
+  { id: "icon-cocktail", name: "Vice Cocktail", icon: "/badges/cocktail.png", color: "#ff8c4a" },
+  { id: "icon-helicopter", name: "Chopper", icon: "/badges/helicopter.png", color: "#a78bfa" },
+  { id: "icon-mask-vice", name: "Vice Mask", icon: "/badges/mask-vice.png", color: "#ff2e93" },
 ];
 
 const STORAGE_KEY = "telegup:icon-badges:v1";
