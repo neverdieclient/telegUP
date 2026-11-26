@@ -14,16 +14,19 @@ export type IconBadge = {
 };
 
 export const BUILTIN_ICON_BADGES: IconBadge[] = [
-  { id: "icon-vice-star", name: "Vice Star", icon: "/badges/vice-star.png", color: "#ffb067" },
-  { id: "icon-palm-vice", name: "Palm Vice", icon: "/badges/palm-vice.png", color: "#7CFF6B" },
-  { id: "icon-flamingo", name: "Flamingo", icon: "/badges/flamingo.png", color: "#ff5fa2" },
-  { id: "icon-neon-car", name: "Neon Car", icon: "/badges/neon-car.png", color: "#2ee6d6" },
-  { id: "icon-sunset-city", name: "Sunset City", icon: "/badges/sunset-city.png", color: "#ff8c4a" },
-  { id: "icon-skull-vice", name: "Skull Vice", icon: "/badges/skull-vice.png", color: "#c4b5fd" },
-  { id: "icon-diamond-drip", name: "Diamond Drip", icon: "/badges/diamond-drip.png", color: "#7dd3fc" },
-  { id: "icon-cocktail", name: "Vice Cocktail", icon: "/badges/cocktail.png", color: "#ff8c4a" },
-  { id: "icon-helicopter", name: "Chopper", icon: "/badges/helicopter.png", color: "#a78bfa" },
-  { id: "icon-mask-vice", name: "Vice Mask", icon: "/badges/mask-vice.png", color: "#ff2e93" },
+  { id: "icon-user-01", name: "Vice Badge 1", icon: "/badges/user-badge-01.png", color: "#ffb067" },
+  { id: "icon-user-02", name: "Vice Badge 2", icon: "/badges/user-badge-02.png", color: "#ff5fa2" },
+  { id: "icon-user-03", name: "Vice Badge 3", icon: "/badges/user-badge-03.png", color: "#7CFF6B" },
+  { id: "icon-user-04", name: "Vice Badge 4", icon: "/badges/user-badge-04.png", color: "#2ee6d6" },
+  { id: "icon-user-05", name: "Vice Badge 5", icon: "/badges/user-badge-05.png", color: "#ff8c4a" },
+  { id: "icon-user-06", name: "Vice Badge 6", icon: "/badges/user-badge-06.png", color: "#c4b5fd" },
+  { id: "icon-user-07", name: "Vice Badge 7", icon: "/badges/user-badge-07.png", color: "#7dd3fc" },
+  { id: "icon-user-08", name: "Vice Badge 8", icon: "/badges/user-badge-08.png", color: "#ff6a2b" },
+  { id: "icon-user-09", name: "Vice Badge 9", icon: "/badges/user-badge-09.png", color: "#a78bfa" },
+  { id: "icon-user-10", name: "Vice Badge 10", icon: "/badges/user-badge-10.png", color: "#ff2e93" },
+  { id: "icon-user-11", name: "Vice Badge 11", icon: "/badges/user-badge-11.png", color: "#ffd166" },
+  { id: "icon-user-12", name: "Vice Badge 12", icon: "/badges/user-badge-12.png", color: "#3b9dff" },
+  { id: "icon-user-13", name: "Vice Badge 13", icon: "/badges/user-badge-13.jpg", color: "#ff77b0" },
 ];
 
 const STORAGE_KEY = "telegup:icon-badges:v1";
