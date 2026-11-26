@@ -202,26 +202,21 @@ html[data-device="mobile"] header nav.lg\:flex {
     min-height: 100dvh;
   }
 
-  /* Альтернативный фон: закатный градиент (как был раньше). */
+  /* Обычный фон (базовый, как раньше). */
+  html[data-bg="default"] body,
   html[data-bg="sunset"] body {
-    background-color: #2b0a3d;
-    background-image: linear-gradient(
-      180deg,
-      #1a0630 0%,
-      #35105a 14%,
-      #6d1b7b 28%,
-      #b1257a 42%,
-      #e04b5d 56%,
-      #f06a38 70%,
-      #ff8c4a 84%,
-      #ffb36a 100%
-    );
+    background-color: #0b0713;
+    background-image:
+      radial-gradient(1100px 620px at 82% -18%, rgba(255, 46, 147, 0.16), transparent 68%),
+      radial-gradient(940px 560px at 8% -6%, rgba(255, 106, 43, 0.12), transparent 70%),
+      linear-gradient(180deg, #14081c 0%, #0b0713 46%, #070510 100%);
     background-attachment: fixed;
     background-size: auto;
   }
 
+  html[data-bg="default"] body::before,
   html[data-bg="sunset"] body::before {
-    background: linear-gradient(180deg, rgba(10, 5, 18, 0.10) 0%, rgba(10, 5, 18, 0.04) 40%, rgba(10, 5, 18, 0.12) 100%);
+    background: linear-gradient(180deg, rgba(10, 5, 18, 0.18) 0%, rgba(10, 5, 18, 0.08) 40%, rgba(10, 5, 18, 0.22) 100%);
   }
 
   /* Лёгкое затемнение поверх фото для читаемости, само фото не меняется. */

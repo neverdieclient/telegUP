@@ -526,11 +526,11 @@ export default function ProfilePage() {
             </div>
 
             <p className="mt-4 text-[12.5px] font-bold text-white/85">Фон сайта</p>
-            <p className="text-[10.5px] text-white/30">Выбери фон: GTA VI фото или закатный градиент</p>
+            <p className="text-[10.5px] text-white/30">Выбери фон: GTA VI или обычный</p>
             <div className="mt-3 grid grid-cols-2 gap-2">
               {([
-                { id: "photo" as const, name: "GTA VI фото", hint: "фон как сейчас" },
-                { id: "sunset" as const, name: "Закатный градиент", hint: "как было раньше" },
+                { id: "photo" as const, name: "GTA VI", hint: "фото-фон GTA VI" },
+                { id: "default" as const, name: "Обычный", hint: "базовый фон" },
               ]).map((v) => {
                 const active = bgStyle === v.id;
                 return (

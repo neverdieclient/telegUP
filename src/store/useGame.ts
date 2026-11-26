@@ -440,7 +440,7 @@ type State = {
   /** classic (glow, glass) or the flat 2.0 shell */
   skin: SkinId;
   setSkin: (id: SkinId) => void;
-  /** photo background or sunset gradient */
+  /** photo background or default dark background */
   bgStyle: BgStyle;
   setBgStyle: (id: BgStyle) => void;
   /** forced layout from the first-visit screen ("auto" follows the window) */
@@ -2227,7 +2227,7 @@ export const useGame = create<State>()(
           tonTaken: {},
           numberBook,
           skin: s.skin ?? DEFAULT_SKIN,
-          bgStyle: (s as any).bgStyle === "sunset" ? "sunset" : DEFAULT_BG_STYLE,
+          bgStyle: (s as any).bgStyle === "default" || (s as any).bgStyle === "sunset" ? "default" : DEFAULT_BG_STYLE,
           profile,
           admin: {
             ...initialState.admin,

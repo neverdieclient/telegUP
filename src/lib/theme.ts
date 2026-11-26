@@ -22,7 +22,7 @@
 export type ThemeId = "vice" | "green" | "lime" | "violet" | "ocean" | "sunset" | "rose" | "ice";
 
 export type SkinId = "classic" | "minimal";
-export type BgStyle = "photo" | "sunset";
+export type BgStyle = "photo" | "default";
 
 export type Theme = {
   id: ThemeId;
@@ -141,7 +141,7 @@ export function applySkin(id: SkinId) {
   root.dataset.skin = skin;
 }
 
-export function applyBgStyle(id: BgStyle) {
+export function applyBgStyle(id: BgStyle | string) {
   const root = document.documentElement;
-  root.dataset.bg = id === "sunset" ? "sunset" : "photo";
+  root.dataset.bg = id === "default" || id === "sunset" ? "default" : "photo";
 }
