@@ -17,7 +17,7 @@ import { backgroundOf, rollBackground } from "../data/backgrounds";
 import { getGiftIndex } from "../data/customGifts";
 import { boostState } from "../lib/starBoost";
 import { onBanSignal } from "../lib/banSignal";
-import { DEFAULT_SKIN, DEFAULT_THEME, type SkinId, type ThemeId } from "../lib/theme";
+import { DEFAULT_BG_STYLE, DEFAULT_SKIN, DEFAULT_THEME, type BgStyle, type SkinId, type ThemeId } from "../lib/theme";
 
 import {
   COMBO_BY_ID,
@@ -441,6 +441,9 @@ type State = {
   /** classic (glow, glass) or the flat 2.0 shell */
   skin: SkinId;
   setSkin: (id: SkinId) => void;
+  /** photo background or sunset gradient */
+  bgStyle: BgStyle;
+  setBgStyle: (id: BgStyle) => void;
   /** forced layout from the first-visit screen ("auto" follows the window) */
   deviceMode: DeviceMode;
   setDeviceMode: (m: DeviceMode) => void;
@@ -802,6 +805,7 @@ export const initialState = {
   settings: { sound: true, reduceMotion: false } as Settings,
   theme: DEFAULT_THEME as ThemeId,
   skin: DEFAULT_SKIN as SkinId,
+  bgStyle: DEFAULT_BG_STYLE as BgStyle,
   deviceMode: "auto" as DeviceMode,
   deviceChosen: false,
   stats: { ...emptyStats },
@@ -2029,6 +2033,7 @@ export const useGame = create<State>()(
       toggleSetting: (key) => set((s) => ({ settings: { ...s.settings, [key]: !s.settings[key] } })),
       setTheme: (id) => set({ theme: id }),
       setSkin: (id) => set({ skin: id }),
+      setBgStyle: (id) => set({ bgStyle: id }),
       setDeviceMode: (m) => set({ deviceMode: m }),
       chooseDevice: (m) => set({ deviceMode: m, deviceChosen: true }),
       bumpStat: (key, by = 1) => set((s) => ({ stats: { ...s.stats, [key]: s.stats[key] + by } })),
@@ -2223,6 +2228,7 @@ export const useGame = create<State>()(
           tonTaken: {},
           numberBook,
           skin: s.skin ?? DEFAULT_SKIN,
+          bgStyle: (s as any).bgStyle === "sunset" ? "sunset" : DEFAULT_BG_STYLE,
           profile,
           admin: {
             ...initialState.admin,
@@ -2257,6 +2263,7 @@ export const useGame = create<State>()(
         settings: s.settings,
         theme: s.theme,
         skin: s.skin,
+        bgStyle: s.bgStyle,
         deviceMode: s.deviceMode,
         deviceChosen: s.deviceChosen,
         stats: s.stats,

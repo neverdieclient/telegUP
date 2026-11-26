@@ -8,7 +8,7 @@ import { RequireOpen } from "./components/RequireOpen";
 import { BannedScreen } from "./components/BannedScreen";
 import Landing from "./pages/Landing";
 import { useGame } from "./store/useGame";
-import { applySkin, applyTheme } from "./lib/theme";
+import { applyBgStyle, applySkin, applyTheme } from "./lib/theme";
 import { useStatsSync } from "./lib/useStatsSync";
 import { useAccountMirror } from "./lib/useAccountMirror";
 import { useGiftInbox } from "./lib/useGiftInbox";
@@ -58,6 +58,7 @@ export default function App() {
   const banned = useGame((s) => s.banned);
   const theme = useGame((s) => s.theme);
   const skin = useGame((s) => s.skin);
+  const bgStyle = useGame((s) => s.bgStyle);
 
   /**
    * Premium реально заканчивается.
@@ -80,6 +81,9 @@ export default function App() {
   useEffect(() => {
     applySkin(skin);
   }, [skin]);
+  useEffect(() => {
+    applyBgStyle(bgStyle);
+  }, [bgStyle]);
 
   // Глобальные настройки магазина подарков (общие для всех): владелец
   // закрывает базовые подарки — ограничение должно действовать у всех.

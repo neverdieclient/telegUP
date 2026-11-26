@@ -33,6 +33,8 @@ export default function ProfilePage() {
   const setTheme = useGame((s) => s.setTheme);
   const skin = useGame((s) => s.skin);
   const setSkin = useGame((s) => s.setSkin);
+  const bgStyle = useGame((s) => s.bgStyle);
+  const setBgStyle = useGame((s) => s.setBgStyle);
   const redeemPromo = useGame((s) => s.redeemPromo);
   const deviceMode = useGame((s) => s.deviceMode);
   const chooseDevice = useGame((s) => s.chooseDevice);
@@ -506,6 +508,36 @@ export default function ProfilePage() {
                     key={v.id}
                     type="button"
                     onClick={() => setSkin(v.id as SkinId)}
+                    aria-pressed={active}
+                    className={`rounded-2xl border px-2.5 py-2 text-left transition ${
+                      active
+                        ? "border-white/35 bg-white/[0.07]"
+                        : "border-white/8 bg-black/30 hover:border-white/20 hover:bg-white/[0.04]"
+                    }`}
+                  >
+                    <span className="flex items-center gap-1.5 text-[11.5px] font-bold text-white/85">
+                      {v.name}
+                      {active && <span className="text-[9px] text-white/45">✓</span>}
+                    </span>
+                    <span className="mt-0.5 block text-[9.5px] leading-snug text-white/30">{v.hint}</span>
+                  </button>
+                );
+              })}
+            </div>
+
+            <p className="mt-4 text-[12.5px] font-bold text-white/85">Фон сайта</p>
+            <p className="text-[10.5px] text-white/30">Выбери фон: GTA VI фото или закатный градиент</p>
+            <div className="mt-3 grid grid-cols-2 gap-2">
+              {([
+                { id: "photo" as const, name: "GTA VI фото", hint: "фон как сейчас" },
+                { id: "sunset" as const, name: "Закатный градиент", hint: "как было раньше" },
+              ]).map((v) => {
+                const active = bgStyle === v.id;
+                return (
+                  <button
+                    key={v.id}
+                    type="button"
+                    onClick={() => setBgStyle(v.id)}
                     aria-pressed={active}
                     className={`rounded-2xl border px-2.5 py-2 text-left transition ${
                       active

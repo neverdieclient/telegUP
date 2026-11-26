@@ -22,6 +22,7 @@
 export type ThemeId = "vice" | "green" | "lime" | "violet" | "ocean" | "sunset" | "rose" | "ice";
 
 export type SkinId = "classic" | "minimal";
+export type BgStyle = "photo" | "sunset";
 
 export type Theme = {
   id: ThemeId;
@@ -120,6 +121,7 @@ export const THEME_BY_ID = Object.fromEntries(THEMES.map((t) => [t.id, t])) as R
 
 export const DEFAULT_THEME: ThemeId = "vice";
 export const DEFAULT_SKIN: SkinId = "classic";
+export const DEFAULT_BG_STYLE: BgStyle = "photo";
 
 export function applyTheme(id: ThemeId) {
   const t = THEME_BY_ID[id] ?? THEME_BY_ID[DEFAULT_THEME] ?? THEMES[0];
@@ -137,4 +139,9 @@ export function applySkin(id: SkinId) {
   const root = document.documentElement;
   const skin: SkinId = id === "minimal" ? "minimal" : "classic";
   root.dataset.skin = skin;
+}
+
+export function applyBgStyle(id: BgStyle) {
+  const root = document.documentElement;
+  root.dataset.bg = id === "sunset" ? "sunset" : "photo";
 }
