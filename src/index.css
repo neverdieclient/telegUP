@@ -194,14 +194,14 @@ html[data-device="mobile"] header nav.lg\:flex {
     background-attachment: fixed;
   }
 
-  /* Лёгкое затемнение поверх фото для читаемости контента, само фото не меняется. */
+  /* Затемнение поверх фото для читаемости контента, само фото не меняется. */
   body::before {
     content: "";
     position: fixed;
     inset: 0;
     pointer-events: none;
     z-index: 0;
-    background: linear-gradient(180deg, rgba(10, 5, 18, 0.28) 0%, rgba(10, 5, 18, 0.12) 35%, rgba(10, 5, 18, 0.32) 100%);
+    background: linear-gradient(180deg, rgba(10, 5, 18, 0.46) 0%, rgba(10, 5, 18, 0.34) 40%, rgba(10, 5, 18, 0.50) 100%);
   }
 
   #root {
@@ -265,6 +265,11 @@ html[data-device="mobile"] header nav.lg\:flex {
 }
 
 /* (убраны лишние декоративные утилиты: grain/aurora/grid-bg/glass — чище и быстрее) */
+
+/* Читаемость поверх фото-фона: основной контент на тёмной подложке. */
+main {
+  background: linear-gradient(180deg, rgba(18, 8, 28, 0.52) 0%, rgba(18, 8, 28, 0.36) 100%);
+}
 
 /* brand wordmark: white "teleg" + sunset "UP" */
 @utility brand-mark {

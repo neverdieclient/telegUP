@@ -300,7 +300,7 @@ function Header({ onMenu }: { onMenu: () => void }) {
 function SideNavClassic() {
   const { isOwner } = useOwner();
   return (
-    <aside className="sticky top-16 hidden h-[calc(100dvh-4rem)] w-[228px] shrink-0 flex-col gap-1 overflow-y-auto border-r border-white/10 bg-[#1a0828]/72 px-3 py-4 backdrop-blur-sm md:flex">
+    <aside className="sticky top-16 hidden h-[calc(100dvh-4rem)] w-[228px] shrink-0 flex-col gap-1 overflow-y-auto border-r border-white/10 bg-[#160822] px-1.5 py-4 md:flex">
       {NAV.map((item, i) => {
         const newGroup = i === 0 || NAV[i - 1].group !== item.group;
         return (
