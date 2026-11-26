@@ -40,6 +40,21 @@ export const TAG_META: Record<ChangelogTag, { label: string; color: string }> = 
 
 export const CHANGELOG: ChangelogRelease[] = [
   {
+    version: "2.1.0",
+    date: "2026-11-27",
+    title: "Vice City Update",
+    summary:
+      "Крупный визуальный апдейт в стиле GTA VI: чистый закатный фон, единый шрифт, непрозрачные вкладки, новый подарок Vice City и оптимизация.",
+    entries: [
+      { text: "Новый закатный фон в стиле GTA VI и чистый интерфейс без лишнего визуального шума", tag: "design" },
+      { text: "Единый шрифт Manrope/Oswald по всему сайту, включая кнопки «Купить»", tag: "design" },
+      { text: "Вкладки и навигация стали непрозрачными и читаемыми", tag: "fix" },
+      { text: "Исправлено обрезание названия telegUP в шапке и на главном экране", tag: "fix" },
+      { text: "Новый коллекционный подарок Vice City с вайбом Leonida", tag: "new" },
+      { text: "Оптимизация: локальные шрифты, lazy-loading изображений и более лёгкий рендер подарков", tag: "fix" },
+    ],
+  },
+  {
     version: "2.0.1",
     date: "2026-11-14",
     title: "Спокойные фоны",

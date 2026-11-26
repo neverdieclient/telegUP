@@ -272,6 +272,26 @@ function dedupe(list: Gift[]): Gift[] {
   return out;
 }
 
+// GTA VI themed gift — намёк на Vice City / Leonida
+GIFTS_ACC.push({
+  id: "gift-gta6-vice",
+  name: "Vice City",
+  slug: "gta6-vice",
+  variant: "Gift",
+  kind: "gift",
+  image: asset("art/gta6-logo.png"),
+  gradient: "linear-gradient(160deg, #ff8c4a 0%, #ff2e93 45%, #6d1b7b 100%)",
+  tint: RARITY_TINT.common,
+  rarity: "legendary",
+  rarityPct: 100,
+  ton: 6.06,
+  stars: 2026,
+  realStars: realStarsFor(6.06),
+  supply: 2026,
+  weight: 1,
+  desc: "Коллекционный подарок в стиле GTA VI: закат Vice City, неон Leonida и вайб новой эры.",
+});
+
 export const GIFTS: Gift[] = dedupe(GIFTS_ACC);
 
 export const GIFT_BY_ID = Object.fromEntries(GIFTS.map((g) => [g.id, g])) as Record<string, Gift>;

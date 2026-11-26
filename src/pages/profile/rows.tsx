@@ -29,7 +29,7 @@ export function Toggle({ on, onClick }: { on: boolean; onClick: () => void }) {
         animate={{ x: on ? 20 : 0 }}
         transition={{ type: "spring", stiffness: 600, damping: 34 }}
         className={`block size-[16px] shrink-0 rounded-full shadow-sm ${
-          on ? "bg-neon shadow-[0_0_10px_rgba(163,255,18,0.55)]" : "bg-white/60"
+          on ? "bg-neon shadow-[0_0_10px_rgba(255,106,43,0.6)]" : "bg-white/60"
         }`}
       />
     </button>

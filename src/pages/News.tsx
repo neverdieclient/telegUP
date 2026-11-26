@@ -328,7 +328,7 @@ export default function News() {
       <header className="relative overflow-hidden rounded-3xl border border-white/8 bg-gradient-to-br from-violet/[0.16] via-white/[0.03] to-transparent p-5">
         <div className="pointer-events-none absolute -right-16 -top-20 size-56 rounded-full bg-violet/20 blur-[70px]" />
         <div className="relative flex items-center gap-3.5">
-          <span className="grid size-14 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-neon to-[#7bd400] text-[22px] font-black text-black shadow-[0_16px_40px_-18px_rgba(163,255,18,0.9)]">
+          <span className="grid size-14 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-neon to-sunset text-[22px] font-black text-black shadow-[0_16px_40px_-18px_rgba(255,46,147,0.9)]">
             ★
           </span>
           <div className="min-w-0">

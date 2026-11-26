@@ -87,10 +87,7 @@ export default function Auth() {
   };
 
   return (
-    <div className="grain relative grid min-h-dvh place-items-center overflow-hidden bg-ink px-4 py-10">
-      <div className="pointer-events-none absolute inset-0 grid-bg opacity-60" />
-      <div className="pointer-events-none absolute left-1/2 top-[-20%] h-[520px] w-[720px] -translate-x-1/2 rounded-full bg-neon/[0.08] blur-[120px]" />
-      <div className="pointer-events-none absolute bottom-[-30%] right-[-10%] h-[420px] w-[520px] rounded-full bg-violet/[0.12] blur-[120px]" />
+    <div className="relative grid min-h-dvh place-items-center overflow-hidden px-4 py-10">
 
       <motion.div
         initial={{ opacity: 0, y: 16 }}

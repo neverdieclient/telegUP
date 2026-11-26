@@ -293,7 +293,7 @@ export default function Cases() {
                 <div className="pointer-events-none absolute inset-y-0 left-0 z-20 w-24 bg-gradient-to-r from-[#0c0c0f] to-transparent" />
                 <div className="pointer-events-none absolute inset-y-0 right-0 z-20 w-24 bg-gradient-to-l from-[#0c0c0f] to-transparent" />
                 <div className="pointer-events-none absolute inset-y-0 left-1/2 z-30 -translate-x-1/2">
-                  <div className="h-full w-0.5 bg-neon shadow-[0_0_18px_3px_rgba(163,255,18,0.55)]" />
+                  <div className="h-full w-0.5 bg-neon shadow-[0_0_18px_3px_rgba(255,106,43,0.6)]" />
                   <div className="absolute -top-0 left-1/2 size-0 -translate-x-1/2 border-x-[6px] border-t-[8px] border-x-transparent border-t-neon" />
                   <div className="absolute -bottom-0 left-1/2 size-0 -translate-x-1/2 border-x-[6px] border-b-[8px] border-x-transparent border-b-neon" />
                 </div>

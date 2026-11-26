@@ -1,20 +1,26 @@
+@import "./fonts.css";
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Montserrat", "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Oswald", "Montserrat", "Manrope", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
 
-  --color-void: #050506;
-  --color-ink: #0a0a0a;
-  --color-carbon: #121212;
-  --color-graphite: #1a1a1d;
-  --color-steel: #26262b;
-  --color-mute: #8b8b94;
+  --color-void: #05040a;
+  --color-ink: #0b0713;
+  --color-carbon: #14101f;
+  --color-graphite: #1b1528;
+  --color-steel: #2a2338;
+  --color-mute: #9a94ab;
 
-  --color-neon: #a3ff12;
-  --color-neon-dim: #7ac200;
-  --color-violet: #8b5cf6;
-  --color-violet-dim: #6d3fd1;
+  /* --- Vice City (GTA 6): закатный неон -------------------------------- */
+  --color-neon: #ff6a2b;
+  --color-neon-dim: #e04a0f;
+  --color-violet: #a855f7;
+  --color-violet-dim: #7c3aed;
+  /* розовый закат / аква-неон / золото — для градиентов, блобов и бейджей */
+  --color-sunset: #ff2e93;
+  --color-aqua: #2ee6d6;
+  --color-gold: #ffd166;
 
   --color-common: #9aa0aa;
   --color-rare: #3b9dff;
@@ -26,6 +32,8 @@
   --animate-pulse-soft: pulseSoft 3.5s ease-in-out infinite;
   --animate-shimmer: shimmer 2.6s linear infinite;
   --animate-spin-slow: spin 14s linear infinite;
+
+  --animate-neon-pulse: neonPulse 3.6s ease-in-out infinite;
 
   /* gift artwork: gentle hover + a single travelling specular highlight */
   --animate-gift-bob: giftBob 4.6s ease-in-out infinite;
@@ -48,9 +56,18 @@
   100% { background-position: 200% 0; }
 }
 
-@keyframes gridDrift {
-  0% { background-position: 0 0, 0 0; }
-  100% { background-position: 0 120px, 0 120px; }
+/* Лёгкая неоновая пульсация для акцентов. */
+
+@keyframes neonPulse {
+  0%,
+  100% {
+    opacity: 0.72;
+    filter: saturate(1);
+  }
+  50% {
+    opacity: 1;
+    filter: saturate(1.25);
+  }
 }
 
 /* --- gift artwork animations ------------------------------------------- */
@@ -168,17 +185,51 @@ html[data-device="mobile"] header nav.lg\:flex {
     overflow-x: hidden;
     overflow-y: auto;
     -webkit-overflow-scrolling: touch;
-    overscroll-behavior-y: auto;
-    background-color: #0a0a0a;
-    background-image:
-      radial-gradient(900px 520px at 50% -12%, rgba(163, 255, 18, 0.07), transparent 70%),
-      radial-gradient(760px 460px at 90% 8%, rgba(139, 92, 246, 0.07), transparent 70%);
-    /* без `fixed`: фон, прибитый к вьюпорту, перерисовывается на каждом кадре
-       прокрутки — на телефоне это самый заметный источник рывков */
+    /* Фон GTA VI — фото пользователя, без изменений. Тёмная подложка на случай загрузки. */
+    background-color: #12081a;
+    background-image: url("/art/gta6-bg.jpg");
+    background-position: center top;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-attachment: fixed;
+  }
+
+  /* Лёгкое затемнение поверх фото для читаемости контента, само фото не меняется. */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background: linear-gradient(180deg, rgba(10, 5, 18, 0.28) 0%, rgba(10, 5, 18, 0.12) 35%, rgba(10, 5, 18, 0.32) 100%);
+  }
+
+  #root {
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Единый шрифт по всему сайту, включая кнопки и поля ввода. */
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
   }
 
   ::selection {
-    background: rgba(163, 255, 18, 0.28);
+    background: rgba(255, 46, 147, 0.4);
     color: #fff;
   }
 
@@ -188,69 +239,43 @@ html[data-device="mobile"] header nav.lg\:flex {
   }
 
   ::-webkit-scrollbar-track {
-    background: #0a0a0a;
+    background: #070510;
   }
 
   ::-webkit-scrollbar-thumb {
-    background: #26262b;
+    background: linear-gradient(180deg, #ff6a2b, #a855f7);
     border-radius: 99px;
-    border: 2px solid #0a0a0a;
+    border: 2px solid #070510;
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background: #3a3a42;
+    background: linear-gradient(180deg, #ff8a4d, #c084fc);
   }
 
-  input,
-  button {
-    font-family: inherit;
-  }
 }
 
-@utility metal-text {
-  background-image: linear-gradient(
-    180deg,
-    #ffffff 0%,
-    #f2f2f4 34%,
-    #cfcfd6 62%,
-    #8d8d97 84%,
-    #e9e9ee 100%
-  );
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  -webkit-text-fill-color: transparent;
-}
-
-@utility glass {
-  background: linear-gradient(160deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.012));
-  backdrop-filter: blur(18px) saturate(130%);
-  -webkit-backdrop-filter: blur(18px) saturate(130%);
-  border: 1px solid rgba(255, 255, 255, 0.075);
-}
-
-@utility card-sheen {
+/* Активная вкладка — непрозрачная закатная пилюля. */
+.nav-pill {
   position: relative;
-  overflow: hidden;
+  border-radius: 999px;
+  background: linear-gradient(120deg, #ff6a2b 0%, #ff3d7a 52%, #a855f7 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 8px 24px -10px rgba(255, 60, 120, 0.75);
 }
 
-@utility grid-bg {
-  background-image:
-    radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.06) 1px, transparent 0);
-  background-size: 34px 34px;
-  mask-image: radial-gradient(ellipse 90% 70% at 50% 30%, #000 0%, transparent 78%);
-  -webkit-mask-image: radial-gradient(ellipse 90% 70% at 50% 30%, #000 0%, transparent 78%);
-  /* Раньше здесь крутился `gridDrift` по background-position: он перерисовывал
-     весь экран 60 раз в секунду и ронял прокрутку на телефоне. Сетка статична —
-     рисунок тот же, лишних кадров нет. */
-}
+/* (убраны лишние декоративные утилиты: grain/aurora/grid-bg/glass — чище и быстрее) */
 
-/* brand wordmark: white "teleg" + neon "UP" */
+/* brand wordmark: white "teleg" + sunset "UP" */
 @utility brand-mark {
   font-family: var(--font-display, inherit);
   font-weight: 900;
-  letter-spacing: -0.045em;
-  background-image: linear-gradient(175deg, #ffffff 0%, #e8e9ee 46%, #a8aab4 72%, #f4f5f8 100%);
+  letter-spacing: -0.04em;
+  line-height: 1.12;
+  padding-block: 0.08em;
+  display: inline-block;
+  overflow: visible;
+  background-image: linear-gradient(175deg, #ffffff 0%, #fff4fb 45%, #ffd1ea 72%, #fffaf4 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -258,22 +283,15 @@ html[data-device="mobile"] header nav.lg\:flex {
 }
 
 @utility brand-up {
-  background-image: linear-gradient(180deg, #c8ff5c 0%, #a3ff12 45%, #7ed400 100%);
+  background-image: linear-gradient(180deg, #ffd166 0%, #ff6a2b 45%, #ff2e93 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
   -webkit-text-fill-color: transparent;
-  filter: drop-shadow(0 0 26px rgba(163, 255, 18, 0.45));
+  filter: drop-shadow(0 0 26px rgba(255, 106, 43, 0.5));
 }
 
-/* soft aurora glow used behind hero sections */
-@utility aurora {
-  background:
-    radial-gradient(46% 42% at 18% 12%, rgba(163, 255, 18, 0.16), transparent 62%),
-    radial-gradient(42% 40% at 84% 18%, rgba(139, 92, 246, 0.20), transparent 64%),
-    radial-gradient(60% 55% at 50% 100%, rgba(59, 157, 255, 0.12), transparent 70%);
-  filter: blur(10px);
-}
+
 
 @utility no-scrollbar {
   scrollbar-width: none;
@@ -299,6 +317,8 @@ html[data-skin="minimal"] body {
   background-color: #09090b;
   background-image: none;
 }
+
+
 
 /* подложка шелла: плоский фон, без зерна и дрейфующей сетки */
 .app-shell-minimal {
@@ -343,15 +363,4 @@ html[data-skin="minimal"] body {
 .app-shell-minimal [class*="border-white/[0.05]"],
 .app-shell-minimal [class*="border-white/[0.06]"] {
   border-color: rgba(255, 255, 255, 0.07);
-}
-/* subtle film grain overlay for depth */
-.grain::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 60;
-  opacity: 0.035;
-  mix-blend-mode: screen;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }

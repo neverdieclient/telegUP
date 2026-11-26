@@ -12,20 +12,28 @@ type Props = ButtonHTMLAttributes<HTMLButtonElement> & {
 };
 
 const variants: Record<Variant, string> = {
+  /* объёмная «закатная» кнопка: глянцевый блик сверху + свечение снизу */
   primary:
-    "bg-neon text-black shadow-[0_10px_40px_-12px_rgba(163,255,18,0.75)] hover:shadow-[0_14px_52px_-10px_rgba(163,255,18,0.9)] hover:bg-[#b4ff41]",
+    "bg-gradient-to-b from-gold via-neon to-neon-dim text-black " +
+    "shadow-[inset_0_1px_0_rgba(255,255,255,0.55),inset_0_-2px_6px_rgba(0,0,0,0.25),0_10px_34px_-10px_rgba(255,106,43,0.9)] " +
+    "hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.65),inset_0_-2px_6px_rgba(0,0,0,0.2),0_16px_46px_-10px_rgba(255,46,147,0.95)]",
   violet:
-    "bg-violet text-white shadow-[0_10px_40px_-14px_rgba(139,92,246,0.9)] hover:bg-[#9b6ffc]",
-  ghost: "bg-white/6 text-white/90 border border-white/10 hover:bg-white/10 hover:border-white/20",
+    "bg-gradient-to-b from-[#c084fc] via-violet to-violet-dim text-white " +
+    "shadow-[inset_0_1px_0_rgba(255,255,255,0.4),0_10px_34px_-12px_rgba(168,85,247,0.95)] " +
+    "hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.5),0_14px_44px_-10px_rgba(168,85,247,1)]",
+  ghost:
+    "bg-white/8 text-white/90 border border-white/12 backdrop-blur " +
+    "hover:bg-white/14 hover:border-white/25 hover:shadow-[0_10px_30px_-16px_rgba(255,255,255,0.5)]",
   outline:
-    "bg-transparent text-white/85 border border-white/15 hover:bg-white/5 hover:border-white/30",
-  danger: "bg-mythic/15 text-mythic border border-mythic/30 hover:bg-mythic/25",
+    "bg-transparent text-white/85 border border-white/15 hover:bg-white/6 hover:border-white/35",
+  danger:
+    "bg-mythic/15 text-mythic border border-mythic/30 hover:bg-mythic/25 hover:shadow-[0_10px_30px_-16px_rgba(255,61,110,0.9)]",
 };
 
 const sizes: Record<Size, string> = {
-  sm: "h-9 px-4 text-[12.5px] rounded-xl gap-1.5",
-  md: "h-11 px-5 text-sm rounded-2xl gap-2",
-  lg: "h-14 px-8 text-[15px] rounded-2xl gap-2.5",
+  sm: "h-9 px-4 text-[12.5px] rounded-full gap-1.5",
+  md: "h-11 px-5 text-sm rounded-full gap-2",
+  lg: "h-14 px-8 text-[15px] rounded-full gap-2.5",
 };
 
 export function Button({

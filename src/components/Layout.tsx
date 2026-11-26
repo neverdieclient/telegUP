@@ -136,13 +136,6 @@ const NAV: NavItem[] = [
     icon: "M12 3v12m0 0 4-4m-4 4-4-4M5 20h14",
   },
   {
-    to: "/app/download",
-    label: "Скачать APK",
-    short: "APK",
-    group: "прочее",
-    icon: "M12 3v10m0 0 4-4m-4 4-4-4M5 17v2a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-2",
-  },
-  {
     to: "/app/profile",
     label: "Настройки",
     short: "Ещё",
@@ -186,7 +179,7 @@ function Brand({ compact = false }: { compact?: boolean }) {
         <span className="absolute inset-0 rounded-xl bg-neon/20 blur-md skin-hide" />
       </span>
       {!compact && (
-        <span className="text-[17px] font-extrabold tracking-tight">
+        <span className="inline-block py-1 text-[17px] font-extrabold leading-[1.2] tracking-tight">
           teleg<span className="text-neon">UP</span>
         </span>
       )}
@@ -226,9 +219,8 @@ function Header({ onMenu }: { onMenu: () => void }) {
   const { isOwner } = useOwner();
 
   return (
-    <header className="sticky top-0 z-40 border-b border-white/6 bg-ink/85 backdrop-blur-md">
-      {/* blur — только 12px: липкая шапка с blur(40px) перерисовывает подложку
-          на каждом кадре прокрутки, и именно она давала «мыло» и рывки */}
+    <header className="sticky top-0 z-40 border-b border-white/10 bg-[#1a0828]/95 backdrop-blur-md">
+      <div className="pointer-events-none absolute inset-x-0 -bottom-px h-px bg-gradient-to-r from-transparent via-sunset/60 to-neon/40" />
       <div className="mx-auto flex h-16 max-w-[1400px] items-center justify-between gap-3 px-4 md:px-6">
         <div className="flex items-center gap-2 sm:gap-4">
           <button
@@ -249,12 +241,23 @@ function Header({ onMenu }: { onMenu: () => void }) {
                   end={item.to === "/app"}
                   className={({ isActive }) =>
                     [
-                      "rounded-xl px-3 py-2 text-[13px] font-semibold transition-colors",
-                      isActive ? "bg-white/8 text-white" : "text-white/50 hover:text-white/90",
+                      "relative rounded-full px-3.5 py-2 text-[13px] font-semibold transition-all",
+                      isActive ? "text-white" : "text-white/50 hover:bg-white/[0.06] hover:text-white/90",
                     ].join(" ")
                   }
                 >
-                  {item.label}
+                  {({ isActive }) => (
+                    <>
+                      {isActive && (
+                        <motion.span
+                          layoutId="topnavpill"
+                          className="nav-pill absolute inset-0 -z-10"
+                          transition={{ type: "spring", stiffness: 460, damping: 34 }}
+                        />
+                      )}
+                      {item.label}
+                    </>
+                  )}
                 </NavLink>
               ),
             )}
@@ -297,7 +300,7 @@ function Header({ onMenu }: { onMenu: () => void }) {
 function SideNavClassic() {
   const { isOwner } = useOwner();
   return (
-    <aside className="sticky top-16 hidden h-[calc(100dvh-4rem)] w-[228px] shrink-0 flex-col gap-1 overflow-y-auto border-r border-white/6 px-3 py-4 md:flex">
+    <aside className="sticky top-16 hidden h-[calc(100dvh-4rem)] w-[228px] shrink-0 flex-col gap-1 overflow-y-auto border-r border-white/10 bg-[#1a0828]/72 px-3 py-4 backdrop-blur-sm md:flex">
       {NAV.map((item, i) => {
         const newGroup = i === 0 || NAV[i - 1].group !== item.group;
         return (
@@ -316,15 +319,19 @@ function SideNavClassic() {
               end={item.to === "/app"}
               className={({ isActive }) =>
                 [
-                  "group relative flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13px] font-semibold transition-all",
-                  isActive ? "bg-white/8 text-white" : "text-white/45 hover:bg-white/[0.04] hover:text-white/85",
+                  "group relative flex items-center gap-3 rounded-full px-3 py-2.5 text-[13px] font-semibold transition-all",
+                  isActive ? "text-white" : "text-white/45 hover:bg-white/[0.04] hover:text-white/85",
                 ].join(" ")
               }
             >
               {({ isActive }) => (
                 <>
                   {isActive && (
-                    <motion.span layoutId="navpill" className="absolute inset-y-1.5 left-0 w-0.5 rounded-full bg-neon" />
+                    <motion.span
+                      layoutId="navpill"
+                      className="nav-pill absolute inset-0 -z-10"
+                      transition={{ type: "spring", stiffness: 460, damping: 34 }}
+                    />
                   )}
                   <Icon d={item.icon} />
                   {item.label}
@@ -361,7 +368,7 @@ function SideNavClassic() {
 function SideNavMinimal() {
   const { isOwner } = useOwner();
   return (
-    <aside className="sticky top-16 hidden h-[calc(100dvh-4rem)] w-[68px] shrink-0 flex-col items-center gap-0.5 overflow-y-auto border-r border-white/[0.05] py-4 md:flex">
+    <aside className="sticky top-16 hidden h-[calc(100dvh-4rem)] w-[68px] shrink-0 flex-col items-center gap-0.5 overflow-y-auto border-r border-white/10 bg-[#1a0828]/72 py-4 backdrop-blur-sm md:flex">
       {NAV.map((item, i) => {
         const newGroup = i === 0 || NAV[i - 1].group !== item.group;
         return (
@@ -447,7 +454,7 @@ function MobileNav({ open, onClose }: { open: boolean; onClose: () => void }) {
                     <path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z" />
                   </svg>
                 </span>
-                <span className="text-[15px] font-extrabold tracking-tight">
+                <span className="inline-block py-1 text-[15px] font-extrabold leading-[1.2] tracking-tight">
                   teleg<span className="text-neon">UP</span>
                 </span>
               </div>
@@ -478,17 +485,30 @@ function MobileNav({ open, onClose }: { open: boolean; onClose: () => void }) {
                           end={item.to === "/app"}
                           className={({ isActive }) =>
                             [
-                              "flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13px] font-semibold transition-all",
-                              isActive
-                                ? "bg-neon/10 text-neon ring-1 ring-neon/20"
-                                : "text-white/55 hover:bg-white/[0.04] hover:text-white/85",
+                              "relative flex items-center gap-3 rounded-full px-3 py-2.5 text-[13px] font-semibold transition-all",
+                              isActive ? "text-white" : "text-white/55 hover:bg-white/[0.04] hover:text-white/85",
                             ].join(" ")
                           }
                         >
-                          <span className="grid size-8 place-items-center rounded-lg bg-white/[0.04]">
-                            <Icon d={item.icon} className="size-[17px]" />
-                          </span>
-                          {item.label}
+                          {({ isActive }) => (
+                            <>
+                              {isActive && (
+                                <motion.span
+                                  layoutId={`mobpill-${group}`}
+                                  className="nav-pill absolute inset-0 -z-10"
+                                  transition={{ type: "spring", stiffness: 460, damping: 34 }}
+                                />
+                              )}
+                              <span
+                                className={`grid size-8 place-items-center rounded-lg ${
+                                  isActive ? "bg-white/15" : "bg-white/[0.04]"
+                                }`}
+                              >
+                                <Icon d={item.icon} className="size-[17px]" />
+                              </span>
+                              {item.label}
+                            </>
+                          )}
                         </NavLink>
                       ))}
                     </div>
@@ -518,7 +538,8 @@ function MobileNav({ open, onClose }: { open: boolean; onClose: () => void }) {
 }
 
 export function Layout() {
-  const { pathname } = useLocation();
+  const location = useLocation();
+  const pathname = location.pathname;
   const skin = useGame((s) => s.skin);
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -527,15 +548,25 @@ export function Layout() {
   }, [pathname]);
 
   return (
-    <div className={`min-h-dvh ${skin === "minimal" ? "app-shell-minimal" : "grain"}`}>
+    <div className={`relative min-h-dvh ${skin === "minimal" ? "app-shell-minimal" : ""}`}>
       <ToastStack />
       <Header onMenu={() => setMenuOpen(true)} />
-      <div className="mx-auto flex max-w-[1400px]">
+      <div className="relative z-[2] mx-auto flex max-w-[1400px]">
         {skin === "minimal" ? <SideNavMinimal /> : <SideNavClassic />}
         <main className="min-w-0 flex-1 px-4 pb-10 pt-5 md:px-6">
           {/* 300×250 between the nav and content — does not interrupt play. */}
           <AdSlot id="inline" className="mx-auto mb-5 max-w-[300px]" />
-          <Outlet />
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.div
+              key={pathname}
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -6 }}
+              transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <Outlet />
+            </motion.div>
+          </AnimatePresence>
         </main>
       </div>
       <MobileNav open={menuOpen} onClose={() => setMenuOpen(false)} />

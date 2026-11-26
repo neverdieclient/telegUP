@@ -17,7 +17,9 @@
  * component can ask for `skin === "minimal"` and drop the decoration.
  */
 
-export type ThemeId = "lime" | "violet" | "ocean" | "sunset" | "rose" | "ice";
+/** «lime» — легаси: старые сохранения, выбравшие Лайм, получают тему по
+ *  умолчанию (applyTheme не находит такой id и берёт DEFAULT_THEME). */
+export type ThemeId = "vice" | "green" | "lime" | "violet" | "ocean" | "sunset" | "rose" | "ice";
 
 export type SkinId = "classic" | "minimal";
 
@@ -36,7 +38,19 @@ export type Theme = {
 
 export const THEMES: Theme[] = [
   {
-    id: "lime",
+    // GTA 6 / Vice City: закатный неон. Стоит первым — он же тема по
+    // умолчанию, а старые сохранения с id «lime» в него же и попадают
+    // (applyTheme не знает такой id и берёт THEMES[0]).
+    id: "vice",
+    name: "Vice City",
+    primary: "#ff6a2b",
+    primaryDim: "#e04a0f",
+    secondary: "#a855f7",
+    secondaryDim: "#7c3aed",
+    ink: "#0b0713",
+  },
+  {
+    id: "green",
     name: "Лайм",
     primary: "#a3ff12",
     primaryDim: "#7ac200",
@@ -104,11 +118,11 @@ export const SKINS: Skin[] = [
 
 export const THEME_BY_ID = Object.fromEntries(THEMES.map((t) => [t.id, t])) as Record<ThemeId, Theme>;
 
-export const DEFAULT_THEME: ThemeId = "lime";
+export const DEFAULT_THEME: ThemeId = "vice";
 export const DEFAULT_SKIN: SkinId = "classic";
 
 export function applyTheme(id: ThemeId) {
-  const t = THEME_BY_ID[id] ?? THEMES[0];
+  const t = THEME_BY_ID[id] ?? THEME_BY_ID[DEFAULT_THEME] ?? THEMES[0];
   const root = document.documentElement;
   root.style.setProperty("--color-neon", t.primary);
   root.style.setProperty("--color-neon-dim", t.primaryDim);

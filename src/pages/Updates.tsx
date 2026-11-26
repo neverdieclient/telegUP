@@ -52,7 +52,7 @@ function releaseToFrames(release: ChangelogRelease): Frame[] {
   return frames;
 }
 
-const ACCENTS = ["#a3ff12", "#b45cff", "#3b9dff", "#ff8f3d"];
+const ACCENTS = ["#ff6a2b", "#b45cff", "#3b9dff", "#ff8f3d"];
 const accentOf = (i: number) => ACCENTS[i % ACCENTS.length];
 
 /* ------------------------------------------------------------- backdrop */
@@ -150,7 +150,7 @@ function CoverFrame({ release }: { release: ChangelogRelease }) {
         initial={{ opacity: 0, scale: 0.6, rotate: -12 }}
         animate={{ opacity: 1, scale: 1, rotate: 0 }}
         transition={{ type: "spring", stiffness: 200, damping: 18 }}
-        className="mb-3 inline-grid size-11 place-items-center rounded-2xl bg-neon text-[18px] font-black text-black shadow-[0_14px_36px_-14px_rgba(163,255,18,0.9)]"
+        className="mb-3 inline-grid size-11 place-items-center rounded-2xl bg-neon text-[18px] font-black text-black shadow-[0_14px_36px_-14px_rgba(255,106,43,0.9)]"
       >
         ★
       </motion.span>
@@ -349,7 +349,7 @@ function ChannelFrame({ release }: { release: ChangelogRelease }) {
         transition={{ type: "spring", stiffness: 200, damping: 20 }}
         className="flex items-center gap-3"
       >
-        <span className="grid size-14 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-neon to-[#7bd400] text-[22px] font-black text-black shadow-[0_16px_40px_-18px_rgba(163,255,18,0.9)]">
+        <span className="grid size-14 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-neon to-sunset text-[22px] font-black text-black shadow-[0_16px_40px_-18px_rgba(255,46,147,0.9)]">
           ★
         </span>
         <div>
@@ -700,7 +700,7 @@ export default function Updates() {
         >
           <div
             className="pointer-events-none absolute inset-0 opacity-90"
-            style={{ background: "radial-gradient(120% 140% at 15% 0%, #a3ff1233 0%, transparent 58%)" }}
+            style={{ background: "radial-gradient(120% 140% at 15% 0%, #ff6a2b33 0%, transparent 58%)" }}
           />
           <span className="relative grid size-12 shrink-0 place-items-center rounded-xl bg-neon/15 font-display text-[20px] font-black text-neon">
             {latest.version.split(".")[0]}
@@ -714,6 +714,27 @@ export default function Updates() {
           </span>
         </button>
       </header>
+
+      <section className="overflow-hidden rounded-3xl border border-white/10 bg-[#1a0828]/55 backdrop-blur-sm">
+        <div className="flex items-center justify-between gap-3 border-b border-white/10 px-4 py-3">
+          <div>
+            <p className="text-[10.5px] font-bold uppercase tracking-[0.18em] text-neon/80">GTA VI VIBE</p>
+            <p className="mt-0.5 text-[13px] font-extrabold tracking-tight">Vice City настроение</p>
+          </div>
+          <span className="rounded-md bg-neon/15 px-2 py-1 text-[10px] font-black text-neon">TRAILER</span>
+        </div>
+        <div className="aspect-video w-full bg-black/40">
+          <iframe
+            className="h-full w-full"
+            src="https://www.youtube.com/embed/QdBZY2fkU-0"
+            title="GTA VI Trailer"
+            loading="lazy"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerPolicy="strict-origin-when-cross-origin"
+            allowFullScreen
+          />
+        </div>
+      </section>
 
       {CHANGELOG.map((release, ri) => (
         <motion.section

@@ -8,7 +8,7 @@ import { StarIcon, GiftArt } from "../components/gifts/GiftArt";
 import { useAuth, signOut, fetchPlayer, setInventoryVisibility, uploadAvatar, setMyAvatar, isAvatarFile } from "../lib/players";
 import { onlineEnabled } from "../lib/supabase";
 import { Row, Toggle, MARKS } from "./profile/rows";
-import { SKINS, THEMES, type SkinId } from "../lib/theme";
+import { DEFAULT_THEME, SKINS, THEME_BY_ID, THEMES, type SkinId } from "../lib/theme";
 import {
   Avatar,
   GradientNick,
@@ -225,11 +225,11 @@ export default function ProfilePage() {
           className="absolute inset-0"
           style={{
             background:
-              "linear-gradient(150deg, rgba(163,255,18,0.10), rgba(139,92,246,0.10) 45%, rgba(10,10,10,0) 75%)",
+              "linear-gradient(150deg, rgba(255,46,147,0.12), rgba(168,85,247,0.12) 45%, rgba(10,10,10,0) 75%)",
           }}
         />
         <ProfileBannerLayer banner={profile.profileBanner} />
-        <div className="pointer-events-none absolute inset-0 grid-bg opacity-40" />
+
         <div className="pointer-events-none absolute -right-24 -top-28 size-80 rounded-full bg-violet/20 blur-[90px]" />
         <div className="pointer-events-none absolute -left-16 bottom-[-40%] size-64 rounded-full bg-neon/15 blur-[90px]" />
 
@@ -464,7 +464,9 @@ export default function ProfilePage() {
             <p className="text-[10.5px] text-white/30">Цвет акцентов на всём сайте</p>
             <div className="mt-3 grid grid-cols-3 gap-2">
               {THEMES.map((t) => {
-                const active = theme === t.id;
+                // старое сохранение может держать несуществующий id («lime») —
+                // оно показывает тему по умолчанию, а не пустой выбор
+                const active = (THEME_BY_ID[theme] ? theme : DEFAULT_THEME) === t.id;
                 return (
                   <button
                     key={t.id}

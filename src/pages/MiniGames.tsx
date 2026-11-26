@@ -105,7 +105,7 @@ function CrashGame() {
       </div>
 
       <div className="relative h-[190px] overflow-hidden rounded-2xl border border-white/6 bg-[#0a0a0d]">
-        <div className="absolute inset-0 opacity-40 grid-bg" />
+
         {running || crashAt ? (
           <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="absolute inset-0 size-full">
             <defs>
@@ -813,7 +813,7 @@ function WheelGame() {
             ))}
           </motion.div>
           <div className="pointer-events-none absolute left-1/2 top-[-6px] -translate-x-1/2">
-            <svg viewBox="0 0 16 18" className="size-4 fill-neon drop-shadow-[0_0_8px_rgba(163,255,18,0.8)]">
+            <svg viewBox="0 0 16 18" className="size-4 fill-neon drop-shadow-[0_0_8px_rgba(255,106,43,0.8)]">
               <path d="M8 18 0 0h16Z" />
             </svg>
           </div>

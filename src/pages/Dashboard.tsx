@@ -181,7 +181,7 @@ export default function Dashboard() {
           <FortuneGame />
 
           <section className="relative overflow-hidden rounded-3xl border border-white/8 bg-white/[0.028] p-5 backdrop-blur-sm">
-            <div className="pointer-events-none absolute inset-0 opacity-60 grid-bg" />
+
 
             <div className="relative mb-3.5 flex items-end justify-between gap-2">
               <div>

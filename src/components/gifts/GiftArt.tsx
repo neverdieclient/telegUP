@@ -95,7 +95,7 @@ export function GiftArt({
     return (
       <div
         className={`group relative grid shrink-0 place-items-center ${rounded} ${className}`}
-        style={{ width: size, height: size }}
+        style={{ width: size, height: size, contentVisibility: "auto", containIntrinsicSize: `${size}px ${size}px` } as React.CSSProperties}
         data-gift-motion={animated ? gift.rarity : undefined}
         {...wrapperProps}
       >
@@ -104,14 +104,16 @@ export function GiftArt({
           <img
             src={gift.image}
             alt={`${gift.name} — ${gift.variant}`}
+            loading="lazy"
             decoding="async"
+            fetchPriority="low"
             draggable={false}
             onError={() => setFailed(true)}
             className={`relative h-full w-full object-contain ${
               alive === "hover" ? "group-hover:scale-[1.06]" : ""
             } transition-transform duration-300`}
             style={{
-              filter: `drop-shadow(0 8px 18px ${gift.rarity === "mythic" ? "rgba(255,61,110,.35)" : "rgba(0,0,0,.55)"})`,
+              filter: "drop-shadow(0 6px 12px rgba(0,0,0,.45))",
               animation: animated ? `giftBob ${flavour.bob} ease-in-out infinite` : undefined,
               willChange: animated ? "transform" : undefined,
             }}

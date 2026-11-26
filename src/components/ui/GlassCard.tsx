@@ -10,10 +10,11 @@ export function GlassCard({ children, className = "", hover = false }: Props) {
   return (
     <div
       className={[
-        "relative rounded-3xl border border-white/8 bg-white/[0.035] backdrop-blur-sm",
-        "shadow-[inset_0_1px_0_rgba(255,255,255,0.06),0_24px_60px_-40px_rgba(0,0,0,0.9)]",
+        "relative overflow-hidden rounded-3xl border border-white/10",
+        "bg-[#1a0c26]/88",
+        "shadow-[inset_0_1px_0_rgba(255,255,255,0.10),0_20px_50px_-36px_rgba(0,0,0,0.8)]",
         hover
-          ? "transition-all duration-300 hover:-translate-y-0.5 hover:border-white/15 hover:bg-white/[0.055]"
+          ? "transition-all duration-300 hover:-translate-y-1 hover:border-sunset/25 hover:bg-[#221033]/92"
           : "",
         className,
       ].join(" ")}

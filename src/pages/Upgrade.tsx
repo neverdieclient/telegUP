@@ -95,7 +95,7 @@ function GiftPick({
       className={[
         "group relative flex w-full flex-col overflow-hidden rounded-3xl border p-3.5 text-left transition-all duration-300",
         gift
-          ? "border-neon/40 bg-neon/[0.06] shadow-[0_0_50px_-24px_rgba(163,255,18,0.9)]"
+          ? "border-neon/40 bg-neon/[0.06] shadow-[0_0_50px_-24px_rgba(255,106,43,0.9)]"
           : "border-white/8 bg-white/[0.028] hover:border-white/18 hover:bg-white/[0.05]",
         disabled ? "cursor-default opacity-90" : "",
       ].join(" ")}
@@ -301,7 +301,7 @@ export default function UpgradePage() {
             <svg viewBox={`0 0 ${SIZE} ${SIZE}`} className="size-full">
               <defs>
                 <linearGradient id="winGrad" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0" stopColor="#a3ff12" />
+                  <stop offset="0" stopColor="#ff6a2b" />
                   <stop offset="1" stopColor="#4ade80" />
                 </linearGradient>
                 <filter id="ringGlow" x="-50%" y="-50%" width="200%" height="200%">
@@ -415,7 +415,7 @@ export default function UpgradePage() {
                     className={[
                       "flex flex-col items-center rounded-xl border py-1.5 transition-all disabled:opacity-40",
                       on
-                        ? "border-neon/45 bg-neon/[0.12] shadow-[0_0_24px_-12px_rgba(163,255,18,0.9)]"
+                        ? "border-neon/45 bg-neon/[0.12] shadow-[0_0_24px_-12px_rgba(255,106,43,0.9)]"
                         : "border-white/8 bg-white/[0.025] hover:border-white/18 hover:bg-white/[0.05]",
                     ].join(" ")}
                   >
@@ -468,7 +468,7 @@ export default function UpgradePage() {
                 className={[
                   "relative flex flex-col items-center gap-0.5 overflow-hidden rounded-2xl border p-2.5 transition-all",
                   on
-                    ? "border-neon/45 bg-neon/[0.1] shadow-[0_0_30px_-14px_rgba(163,255,18,0.9)]"
+                    ? "border-neon/45 bg-neon/[0.1] shadow-[0_0_30px_-14px_rgba(255,106,43,0.9)]"
                     : "border-white/7 bg-black/25 hover:border-white/18 hover:bg-white/[0.05]",
                 ].join(" ")}
               >
