@@ -2,8 +2,8 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Manrope", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Oswald", "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Oswald", "Manrope", ui-sans-serif, system-ui, sans-serif;
 
   --color-void: #05040a;
   --color-ink: #0b0713;
@@ -182,16 +182,24 @@ html[data-device="mobile"] header nav.lg\:flex {
   body {
     @apply bg-ink text-white font-sans antialiased;
     min-height: 100dvh;
+    width: 100%;
     overflow-x: hidden;
     overflow-y: auto;
     -webkit-overflow-scrolling: touch;
     /* Фон GTA VI — фото пользователя, без изменений. Тёмная подложка на случай загрузки. */
     background-color: #12081a;
     background-image: url("/art/gta6-bg.jpg");
-    background-position: center top;
+    background-position: center center;
     background-repeat: no-repeat;
     background-size: cover;
     background-attachment: fixed;
+  }
+
+  #root {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    min-height: 100dvh;
   }
 
   /* Лёгкое затемнение поверх фото для читаемости, само фото не меняется. */
@@ -204,14 +212,9 @@ html[data-device="mobile"] header nav.lg\:flex {
     background: linear-gradient(180deg, rgba(10, 5, 18, 0.22) 0%, rgba(10, 5, 18, 0.14) 40%, rgba(10, 5, 18, 0.28) 100%);
   }
 
-  #root {
-    position: relative;
-    z-index: 1;
-  }
-
-  /* Единый шрифт по всему сайту — везде. */
+  /* Единый крутой шрифт по всему сайту — везде. */
   html, body, #root, *, *::before, *::after {
-    font-family: "Manrope", ui-sans-serif, system-ui, sans-serif !important;
+    font-family: "Oswald", "Manrope", ui-sans-serif, system-ui, sans-serif !important;
   }
 
   button,
