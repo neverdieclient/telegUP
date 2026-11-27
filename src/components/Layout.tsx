@@ -219,7 +219,7 @@ function Header({ onMenu }: { onMenu: () => void }) {
   const { isOwner } = useOwner();
 
   return (
-    <header className="sticky top-0 z-40 border-b border-white/10 bg-[#1a0828]/95 backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-white/10 bg-[#1a0828]/70 backdrop-blur-md">
       <div className="pointer-events-none absolute inset-x-0 -bottom-px h-px bg-gradient-to-r from-transparent via-sunset/60 to-neon/40" />
       <div className="flex h-16 w-full items-center justify-between gap-3 px-4 md:px-6">
         <div className="flex items-center gap-2 sm:gap-4">
@@ -368,7 +368,7 @@ function SideNavClassic() {
 function SideNavMinimal() {
   const { isOwner } = useOwner();
   return (
-    <aside className="sticky top-16 hidden h-[calc(100dvh-4rem)] w-[68px] shrink-0 flex-col items-center gap-0.5 overflow-y-auto border-r border-white/10 bg-[#1a0828]/72 py-4 backdrop-blur-sm md:flex">
+    <aside className="sticky top-16 hidden h-[calc(100dvh-4rem)] w-[68px] shrink-0 flex-col items-center gap-0.5 overflow-y-auto border-r border-white/10 bg-[#1a0828]/50 py-4 backdrop-blur-sm md:flex">
       {NAV.map((item, i) => {
         const newGroup = i === 0 || NAV[i - 1].group !== item.group;
         return (

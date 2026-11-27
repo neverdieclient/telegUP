@@ -359,7 +359,7 @@ export default function Market() {
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: Math.min(i * 0.012, 0.25), duration: 0.3 }}
-              className={`group relative flex flex-col overflow-hidden rounded-3xl border bg-white/[0.025] transition-transform duration-300 hover:-translate-y-1 ${meta.ring}`}
+              className={`group relative flex flex-col overflow-hidden rounded-3xl border bg-white/[0.025] backdrop-blur-sm transition-transform duration-300 hover:-translate-y-1 ${meta.ring}`}
             >
               <button
                 onClick={() => setDetail(g)}

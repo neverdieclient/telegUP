@@ -40,6 +40,19 @@ export const TAG_META: Record<ChangelogTag, { label: string; color: string }> = 
 
 export const CHANGELOG: ChangelogRelease[] = [
   {
+    version: "2.1.1",
+    date: "2026-11-28",
+    title: "Liquid Glass",
+    summary:
+      "Карточки, кнопки, шапка и панели стали настоящим «жидким стеклом»: фон не просто размывается, а преломляется линзой по кромке, с радужной дисперсией и блик-подсветкой, бегущей за курсором.",
+    entries: [
+      { text: "Настоящее liquid glass: фон преломляется по кромке (SVG-линза + дисперсия), а не просто размывается", tag: "design", demo: "redesign" },
+      { text: "Блик внутри стекла ходит за курсором — как в интерфейсах Apple", tag: "design", demo: "redesign" },
+      { text: "Стекло автоматически применяется к карточкам, кнопкам, шапке и панелям — без ручной разметки", tag: "new" },
+      { text: "Оптимизация: преломление считается в GPU, на слабых машинах остаётся плавный скролл", tag: "fix" },
+    ],
+  },
+  {
     version: "2.1.0",
     date: "2026-11-27",
     title: "Vice City Update",
